@@ -45,7 +45,7 @@ func callback(
     _ eventIds: UnsafePointer<FSEventStreamEventId>
 ) {
     let pathsPointer = eventPaths.bindMemory(to: UnsafePointer<CChar>.self, capacity: numEvents)
-    let paths = UnsafeBufferPointer(start: pathsPointer, count: numEvents).compactMap { String(validatingUTF8: $0) }
+    let paths = UnsafeBufferPointer(start: pathsPointer, count: numEvents).compactMap { String(validatingCString: $0) }
 
     for i in 0 ..< numEvents {
         let path = paths[i]

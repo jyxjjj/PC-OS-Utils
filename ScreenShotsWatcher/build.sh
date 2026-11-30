@@ -12,6 +12,7 @@ if [ "$(pwd)" != "$HOME/Downloads/ScreenShots" ]; then
 fi
 
 swiftc \
+    -warnings-as-errors \
     -O \
     -gnone \
     -whole-module-optimization \
