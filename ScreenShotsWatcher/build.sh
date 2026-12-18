@@ -12,6 +12,8 @@ if [ "$(pwd)" != "$HOME/Downloads/ScreenShots" ]; then
 fi
 
 swiftc \
+    -target arm64-apple-macosx27.3 \
+    -swift-version 6 \
     -warnings-as-errors \
     -O \
     -gnone \
